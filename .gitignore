@@ -1,0 +1,8 @@
+# Build artifacts
+*.o
+*.user
+Makefile
+moc_*.cpp
+qrc_*.cpp
+build*/
+phonebook
