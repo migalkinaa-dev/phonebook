@@ -43,8 +43,9 @@ void FileStorage::save(const std::vector<Contact>& contacts) {
 
 std::string FileStorage::contactToLine(const Contact& c) {
     std::ostringstream oss;
-    oss << c.lastName() << ";" << c.firstName() << ";" << c.middleName() << ";"
-        << c.address() << ";" << c.birthDate() << ";" << c.email() << ";";
+    oss << c.id() << ";" << c.lastName() << ";" << c.firstName() << ";"
+        << c.middleName() << ";" << c.address() << ";" << c.birthDate() << ";"
+        << c.email() << ";";
 
     bool first = true;
     for (const PhoneNumber& p : c.phones()) {
@@ -62,18 +63,19 @@ Contact FileStorage::lineToContact(const std::string& line) {
     while (std::getline(ss, field, ';')) {
         fields.push_back(field);
     }
-    if (fields.size() != 7) {
-        throw std::runtime_error("expected 7 fields, got " +
+    if (fields.size() != 8) {
+        throw std::runtime_error("expected 8 fields, got " +
                                  std::to_string(fields.size()));
     }
 
-    Contact contact(fields[1], fields[0], fields[5]);  // имя, фамилия, email
-    contact.setMiddleName(fields[2]);
-    contact.setAddress(fields[3]);
-    contact.setBirthDate(fields[4]);
+    Contact contact(fields[2], fields[1], fields[6]);  // имя, фамилия, email
+    contact.setId(std::stoi(fields[0]));
+    contact.setMiddleName(fields[3]);
+    contact.setAddress(fields[4]);
+    contact.setBirthDate(fields[5]);
 
-    if (!fields[6].empty()) {
-        std::stringstream phonesStream(fields[6]);
+    if (!fields[7].empty()) {
+        std::stringstream phonesStream(fields[7]);
         std::string phoneField;
         while (std::getline(phonesStream, phoneField, ',')) {
             std::size_t colon = phoneField.find(':');

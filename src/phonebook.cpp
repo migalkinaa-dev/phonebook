@@ -16,10 +16,16 @@ static std::wstring toLower(const std::string& s) {
 
 Phonebook::Phonebook(IStorage& storage) : storage_(storage) {
     contacts_ = storage_.load();
+    // следующий свободный id — после максимального из загруженных
+    for (const Contact& c : contacts_) {
+        if (c.id() >= nextId_) nextId_ = c.id() + 1;
+    }
 }
 
 void Phonebook::add(const Contact& contact) {
-    contacts_.push_back(contact);
+    Contact copy = contact;
+    copy.setId(nextId_++);
+    contacts_.push_back(copy);
     persist();
 }
 

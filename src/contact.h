@@ -23,6 +23,10 @@ public:
     Contact(const std::string& firstName, const std::string& lastName,
             const std::string& email);
 
+    // уникальный номер контакта, выдаёт справочник при добавлении
+    int id() const { return id_; }
+    void setId(int id) { id_ = id; }
+
     const std::string& firstName() const { return firstName_; }
     const std::string& lastName() const { return lastName_; }
     const std::string& middleName() const { return middleName_; }
@@ -43,6 +47,7 @@ public:
     void clearPhones() { phones_.clear(); }
 
 private:
+    int id_ = 0;
     std::string firstName_;
     std::string lastName_;
     std::string middleName_;

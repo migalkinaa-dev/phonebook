@@ -33,6 +33,7 @@ public:
 private:
     IStorage& storage_;
     std::vector<Contact> contacts_;
+    int nextId_ = 1;
 
     void persist();
 };
