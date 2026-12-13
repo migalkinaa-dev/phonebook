@@ -6,3 +6,4 @@ moc_*.cpp
 qrc_*.cpp
 build*/
 phonebook
+phonebook_gui
